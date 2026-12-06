@@ -20,16 +20,29 @@ for b in builders:
 with open(os.path.join(out, "assets", "style.css"), "w", encoding="utf8", newline="\n") as f:
     f.write(lib.CSS)
 
-# 既存ページの取り込み(本文は変えず、サイト共通のバーと注記だけ足す)
-for srcname, dst in [("wid_wsm_binary_spec_public.html", "wid-wsm.html"), ("goblin_cave_binary_walkthrough.html", "goblin-walkthrough.html")]:
+# 既存ページの取り込み: 本文と専用スタイルは保ち、ヘッダ・メニュー・目次・フッタは全ページ共通の lib.page に統一する
+def import_page(srcname, dst, title):
     t = open(os.path.join(src, srcname), encoding="utf8").read()
-    assert "<body>" in t
-    t = t.replace("<body>", "<body>" + lib.sitebar(dst), 1)
-    t = t.replace("</body>", '<div style="max-width:1060px;margin:0 auto;padding:6px 24px 40px;font:12px/1.7 sans-serif;color:#556;border-top:1px solid #ccd">%s 他のページは <a href="index.html">トップ</a> から。</div></body>' % lib.DISCLAIMER, 1)
-    if 'name="viewport"' not in t:
-        t = t.replace("<head>", '<head><meta name="viewport" content="width=device-width,initial-scale=1">', 1)
+    # 旧形式(サイト共通バーを後付けしたもの)が入力でも同じ結果になるよう、後付け部分を取り除く
+    t = re.sub(r"<style>\.sitebar\{.*?</style><div class=\"sitebar\">.*?</div>", "", t, count=1, flags=re.S)
+    t = re.sub(r'<div style="max-width:1060px;margin:0 auto;padding:6px 24px 40px;[^"]*">.*?</div></body>', "</body>", t, count=1, flags=re.S)
+    st = re.search(r"<style>(.*?)</style>", t, re.S).group(1)
+    # サイト共通の見た目と衝突する規則(ヘッダ・メニュー・本文枠)は取り除く
+    rules = re.findall(r"[^{}]+\{[^{}]*\}", st)
+    keep = [r for r in rules if not re.match(r"\s*(header|nav|main|body)\b", r)]
+    h = re.search(r"<header><h1>(.*?)</h1><p>(.*?)</p></header>", t, re.S)
+    n = re.search(r"<nav>(.*?)</nav>", t, re.S)
+    m = re.search(r"<main>(.*)</main>", t, re.S)
+    if not m:  # main が無い版: nav の後ろから body 末尾まで
+        m = re.search(r"</nav>\s*(.*)</body>", t, re.S)
+    assert h and n and m, srcname
+    h1 = h.group(1)
+    return dst, title, h.group(2), m.group(1), "<style>%s</style>" % "".join(keep), n.group(1)
+
+for srcname, dst, title in [("wid_wsm_binary_spec_public.html", "wid-wsm.html", "wid / wsm(エリア)バイナリ仕様"), ("goblin_cave_binary_walkthrough.html", "goblin-walkthrough.html", "実例: ゴブリンの洞窟")]:
+    dst, title, lead, body, head_extra, toc = import_page(srcname, dst, title)
     with open(os.path.join(out, dst), "w", encoding="utf8", newline="\n") as f:
-        f.write(t)
+        f.write(lib.page(dst, title, lead, body, head_extra=head_extra, toc_html=toc))
 
 open(os.path.join(out, ".nojekyll"), "w").close()
 here = os.path.dirname(os.path.abspath(__file__))

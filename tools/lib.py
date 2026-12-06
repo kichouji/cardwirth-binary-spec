@@ -111,7 +111,7 @@ SITEBAR_STYLE = ("<style>.sitebar{background:#16233a;color:#dbe6f6;font:13px/1.8
 def sitebar(cur):
     return SITEBAR_STYLE + '<div class="sitebar">%s</div>' % nav_html(cur)
 
-def page(slug, title, lead, body, sub=None):
+def page(slug, title, lead, body, sub=None, head_extra="", toc_html=None):
     """通常ページを組み立てる。h2 から目次を作る。"""
     ids = []
     def addid(m):
@@ -121,14 +121,15 @@ def page(slug, title, lead, body, sub=None):
         i = mm.group(1) if mm else "s%d" % n
         ids.append((i, t))
         return '<h2 id="%s">%s</h2>' % (i, m.group(2))
-    body = re.sub(r"<h2( [^>]*)?>(.*?)</h2>", addid, body)
-    toc = "".join('<a href="#%s">%s</a>' % (n, esc(t)) for n, t in ids)
+    if toc_html is None:
+        body = re.sub(r"<h2( [^>]*)?>(.*?)</h2>", addid, body)
+    toc = toc_html if toc_html is not None else "".join('<a href="#%s">%s</a>' % (n, esc(t)) for n, t in ids)
     return ('<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s | CardWirth バイナリ仕様メモ</title><link rel="stylesheet" href="assets/style.css"></head><body>'
+            '<title>%s | CardWirth バイナリ仕様メモ</title><link rel="stylesheet" href="assets/style.css">%s</head><body>'
             '<header><div class="hin"><div class="brand"><a href="index.html">CardWirth バイナリ仕様メモ</a></div><h1>%s</h1><p>%s</p></div></header>'
             '<nav class="top">%s</nav>%s<main>%s</main>'
             '<footer><p>%s</p><p>この内容はコード・文章の転載ではなく、構造の事実を筆者の言葉と図で整理したものです。出典とライセンスは <a href="about.html">出典・ライセンス</a> を参照。</p></footer>'
-            '</body></html>') % (esc(title), esc(title), lead, nav_html(slug),
+            '</body></html>') % (esc(title), head_extra, esc(title), lead, nav_html(slug),
                                  ('<nav class="toc"><b>このページ:</b>%s</nav>' % toc) if toc else "", body, DISCLAIMER)
 
 CSS = r"""
