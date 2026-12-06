@@ -26,6 +26,10 @@ def import_page(srcname, dst, title):
     # 旧形式(サイト共通バーを後付けしたもの)が入力でも同じ結果になるよう、後付け部分を取り除く
     t = re.sub(r"<style>\.sitebar\{.*?</style><div class=\"sitebar\">.*?</div>", "", t, count=1, flags=re.S)
     t = re.sub(r'<div style="max-width:1060px;margin:0 auto;padding:6px 24px 40px;[^"]*">.*?</div></body>', "</body>", t, count=1, flags=re.S)
+    # 冒頭の「免責・ライセンス上の注意」枠は about.html に集約し、ここでは1行のリンクにする(goblin 側は #s0 のアンカーを残す)
+    t, k = re.subn(r'<div class="warn" id="(disc|s0)"><b>免責・ライセンス上の注意</b>.*?</ul></div>',
+                   lambda m: '<p class="cap" id="%s">非公式・無保証の解析メモです。免責・ライセンス上の注意は <a href="about.html#disclaimer">出典・ライセンス</a> にまとめています。</p>' % m.group(1), t, count=1, flags=re.S)
+    assert k == 1, srcname
     st = re.search(r"<style>(.*?)</style>", t, re.S).group(1)
     # サイト共通の見た目と衝突する規則(ヘッダ・メニュー・本文枠)は取り除く
     rules = re.findall(r"[^{}]+\{[^{}]*\}", st)

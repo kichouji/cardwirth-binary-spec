@@ -1,20 +1,29 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>出典・ライセンス | CardWirth バイナリ仕様メモ</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="hin"><div class="brand"><a href="index.html">CardWirth バイナリ仕様メモ</a></div><h1>出典・ライセンス</h1><p>根拠、ライセンス注意、貢献方法</p></div></header><nav class="top"><a href="index.html">トップ</a><a href="guide.html">読み方</a><a href="filetypes.html">ファイル種別</a><a href="wid-wsm.html">wid/wsm(エリア)</a><a href="battle.html">Battle</a><a href="mate.html">Mate(キャスト)</a><a href="cards.html">Item/Skill/Beast</a><a href="effect-motion.html">効果モーション</a><a href="info-package.html">Info/Package</a><a href="yado.html">セーブデータ(宿)</a><a href="contents.html">コンテント辞書</a><a href="enums.html">数値の意味表</a><a href="goblin-walkthrough.html">実例:ゴブリンの洞窟</a><a href="engine-diff.html">エンジン間の差</a><a href="glossary.html">用語集</a><a href="about.html" class="cur">出典・ライセンス</a></nav><nav class="toc"><b>このページ:</b><a href="#s1">これは何か</a><a href="#s2">根拠ソース</a><a href="#s3">転載について</a><a href="#contrib">貢献方法</a><a href="#s5">このサイト自体のライセンス</a><a href="#s6">検証用ツール</a></nav><main>
-<h2 id="s1">これは何か</h2>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>出典・ライセンス | CardWirth バイナリ仕様メモ</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="hin"><div class="brand"><a href="index.html">CardWirth バイナリ仕様メモ</a></div><h1>出典・ライセンス</h1><p>根拠、ライセンス注意、貢献方法</p></div></header><nav class="top"><a href="index.html">トップ</a><a href="guide.html">読み方</a><a href="filetypes.html">ファイル種別</a><a href="wid-wsm.html">wid/wsm(エリア)</a><a href="battle.html">Battle</a><a href="mate.html">Mate(キャスト)</a><a href="cards.html">Item/Skill/Beast</a><a href="effect-motion.html">効果モーション</a><a href="info-package.html">Info/Package</a><a href="yado.html">セーブデータ(宿)</a><a href="contents.html">コンテント辞書</a><a href="enums.html">数値の意味表</a><a href="goblin-walkthrough.html">実例:ゴブリンの洞窟</a><a href="engine-diff.html">エンジン間の差</a><a href="glossary.html">用語集</a><a href="about.html" class="cur">出典・ライセンス</a></nav><nav class="toc"><b>このページ:</b><a href="#disclaimer">免責・ライセンス上の注意</a><a href="#s2">これは何か</a><a href="#s3">根拠ソース</a><a href="#s4">転載について</a><a href="#contrib">貢献方法</a><a href="#s6">このサイト自体のライセンス</a><a href="#s7">検証用ツール</a></nav><main>
+<h2 id="disclaimer">免責・ライセンス上の注意</h2>
+<ul>
+<li><b>非公式・無保証</b>: 本サイトは個人による非公式の解析メモです。CardWirth の原作者・CardWirthPy Reboot・CardWirthRE の各作者および関係者とは無関係で、公式な承認や保証を受けたものではありません。内容は無保証で、誤りや、版・環境による差異を含む可能性があります。「実測」「ソース」「推測」「不明」のタグで確からしさを区別していますが、使用は自己責任でお願いします。</li>
+<li><b>名称</b>: 「CardWirth」その他の名称は、それぞれの権利者に帰属します。</li>
+<li><b>転載なし</b>: 記述は、ソースと実ファイルを読み、自分の言葉と図でまとめた事実(ファイルの構造)です。他者のソースコード・文章・表は転載していません。CardWirthPy Reboot は MIT License(Copyright (c) 2017 logの中の人ならびにコントリビューター一同)で公開されています。CardWirthRE のライセンスは確認できていません(下の表)が、同様にコードは転載していません。</li>
+<li><b>公式サンプル「ゴブリンの洞窟」</b>: CardWirth に付属する公式サンプルシナリオで、著作権は原作者等の権利者に帰属し、<b>本サイトの MIT ライセンスの対象外</b>です。構造の説明に必要な最小限の名称・数値・バイト列だけを例示し、シナリオの本文・解説文・作者名・画像は掲載していません。</li>
+<li><b>MIT の範囲</b>: 本サイトの文章・図・HTML・生成スクリプトは MIT License(Copyright (c) 2026 kichouji)です。上記の第三者の著作物や名称は対象外です(後述)。</li>
+<li><b>加工・再配布</b>: シナリオを加工・再配布するときは、各シナリオ作者の利用規約・配布条件に従ってください。本サイトの内容を使って他者のシナリオを無断で改変・公開することは推奨しません。</li>
+</ul>
+<h2 id="s2">これは何か</h2>
 <p>CardWirth のクラシック形式ファイルの構造を、互換エンジンのソースと公式サンプルの実ファイルから読み取って整理した<b>非公式</b>の資料です。CardWirth の作者・権利者、CardWirthPy Reboot・CardWirthRE の作者・権利者とは関係がなく、内容の正確さは保証しません。使用は自己責任でお願いします。</p>
-<h2 id="s2">根拠ソース</h2>
+<h2 id="s3">根拠ソース</h2>
 <table class="t"><thead><tr><th>資料</th><th>用途</th><th>ライセンス上の注意</th></tr></thead><tbody>
 <tr><td>CardWirthPy Reboot(リポジトリの cw/binary/*.py と cw/content.py, cw/event.py)</td><td>ファイル構造の読み方、数値と意味の対応、実行時挙動</td><td>プログラム本体は MIT ライセンス(README 記載)。同梱の画像・音声・外部ライブラリは別ライセンスで、本サイトは参照していません。</td></tr>
 <tr><td>CardWirthRE(Rust 実装。参照したコミット 7e775de)</td><td>別実装としての読み方の比較</td><td><b>リポジトリにライセンスファイルが見当たりません</b>(Cargo.toml にも記載なし)。コードや文章は転載していません。公開前に作者へ確認するのが安全。</td></tr>
 <tr><td>公式サンプルシナリオ「ゴブリンの洞窟」(CardWirth 付属)</td><td>実ファイルでの検証、構造の具体例</td><td>著作権は権利者に帰属。名称・数値・短いバイト列を構造説明に必要な範囲で例示し、本文や画像の転載はしていません。付属の規約も確認してください。</td></tr></tbody></table>
-<h2 id="s3">転載について</h2>
+<h2 id="s4">転載について</h2>
 <p>他者のソースコード、README、コメント、表を転載していません。構造の事実(並び・型・数値の意味)を、筆者の言葉と図で記述しています。「CardWirth」ほか各名称は権利者の商標・名称です。</p>
 <h2 id="contrib">貢献方法</h2>
 <ul><li>誤り・抜け・追記: リポジトリの Issue か Pull Request で。根拠(ソースの箇所、または再現できる実ファイルの条件)を添えてください。</li>
 <li>実ファイル由来の例を足すときは、<b>配布が許されたサンプルだけ</b>を使い、本文や画像は含めないでください。個人の環境(パス、ユーザー名、宿の名前)を載せないでください。</li>
 <li>数値の意味を足すときは「実測 / ソース / 推測 / 不明」の印を必ず付けてください。</li>
 <li>ページは tools/build_site.py が生成します。手で HTML を直すより、生成スクリプトの元データを直してください。</li></ul>
-<h2 id="s5">このサイト自体のライセンス</h2>
+<h2 id="s6">このサイト自体のライセンス</h2>
 <p>文章・図・HTML・生成スクリプトは MIT License(Copyright (c) 2026 kichouji)です。ただし「ゴブリンの洞窟」の名称・データ、CardWirth・CardWirthPy Reboot・CardWirthRE とその作者の著作物は MIT の対象外で、それぞれの権利者に帰属します。詳細はリポジトリの LICENSE と README を参照。</p>
-<h2 id="s6">検証用ツール</h2>
+<h2 id="s7">検証用ツール</h2>
 <p>tools/spec_tracer.py(wid/wsm)と tools/spec_tracer_cards.py(Battle・Mate・Item・Skill・Beast・Info・Package)は、このサイトの記述だけから書いた独立の読み取りプログラムです。実ファイルを最後の1バイトまで過不足なく読めるかで記述を検証しています。</p>
 </main><footer><p>非公式の解析メモです。CardWirth・CardWirthPy Reboot・CardWirthRE の作者・権利者とは無関係で、内容は無保証です。誤りを見つけたら <a href="about.html#contrib">貢献方法</a> を参照してください。</p><p>この内容はコード・文章の転載ではなく、構造の事実を筆者の言葉と図で整理したものです。出典とライセンスは <a href="about.html">出典・ライセンス</a> を参照。</p></footer></body></html>
