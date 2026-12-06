@@ -3,6 +3,9 @@
 CardWirth クラシック形式(wid / wsm / wyd など)のバイナリ構造を、**図と表**で整理した静的サイトです。
 互換エンジン CardWirthPy Reboot・CardWirthRE のソースと、公式サンプルシナリオ「ゴブリンの洞窟」の実ファイルを突き合わせて作っています。
 
+公開URL(GitHub Pages): https://kichouji.github.io/cardwirth-binary-spec/
+リポジトリ: https://github.com/kichouji/cardwirth-binary-spec
+
 > **非公式・無保証**: CardWirth、CardWirthPy Reboot、CardWirthRE の作者・権利者とは無関係の個人による解析メモです。内容の正確さは保証しません。使用は自己責任でお願いします。
 
 ## 中身
@@ -26,7 +29,7 @@ CardWirth クラシック形式(wid / wsm / wyd など)のバイナリ構造を�
 ## 公開方法(GitHub Pages)
 
 ビルドは不要です(純粋な静的 HTML/CSS。JavaScript・外部読み込みなし)。このフォルダの中身をリポジトリのルート、または `docs/` に置き、
-Settings → Pages で公開元(ブランチと `/ (root)` または `/docs`)を選びます。`.nojekyll` を同梱しているので Jekyll 処理は行われません。
+Settings → Pages で公開元を「Deploy from a branch」、Branch を `main` / `/ (root)` にします(このリポジトリはルート公開)。`.nojekyll` を同梱しているので Jekyll 処理は行われません。
 
 ## 再生成と検証(tools/)
 
