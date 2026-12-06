@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.wid
+*.wsm
+*.wyd
+*.wch
+*.wcp
+*.wpl
+*.wpt
+*.wrm
+*.bmp
+*.mid
+*.wav
+.DS_Store
+Thumbs.db
